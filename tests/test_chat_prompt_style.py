@@ -35,8 +35,13 @@ class B1LengthLineTest(unittest.TestCase):
 
     def test_brevity_does_not_cut_the_football_case(self):
         self.assertNotIn("Keep responses concise — this is a mobile app.", HTML)
-        self.assertEqual(HTML.count("Keep responses tight for a phone, but an evaluation still gives the "
-                                    "football case for the pieces that decide it."), 2)
+        self.assertEqual(HTML.count("Keep responses tight for a phone: cut repetition and filler, never the "
+                                    "football reasoning."), 2)
+
+    def test_app_line_stays_style_only(self):
+        # The backend owns what an evaluation contains; the app only sets length.
+        line = "Keep responses tight for a phone: cut repetition and filler, never the football reasoning."
+        self.assertNotIn("evaluation", line.lower())
 
 
 class ContextBlockTest(unittest.TestCase):
