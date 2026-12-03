@@ -22,10 +22,21 @@ class StyleLineTest(unittest.TestCase):
         self.assertEqual(HTML.count("When he asks for a verdict, give a clear one."), 2)
 
     def test_rest_of_style_line_unchanged(self):
-        for s in ("Be direct, opinionated, and analytical. Keep responses concise — this is a mobile app.",
+        for s in ("Be direct, opinionated, and analytical.",
                   "Never attribute a claim to a named analyst, publication or ranking service"):
             with self.subTest(s):
                 self.assertEqual(HTML.count(s), 2)
+
+
+class B1LengthLineTest(unittest.TestCase):
+    """B1 (football reasoning): "concise — this is a mobile app" pushed trade
+    evaluations toward a calculator summary. Brevity stays; the football case
+    for the deciding pieces is no longer what gets cut."""
+
+    def test_brevity_does_not_cut_the_football_case(self):
+        self.assertNotIn("Keep responses concise — this is a mobile app.", HTML)
+        self.assertEqual(HTML.count("Keep responses tight for a phone, but an evaluation still gives the "
+                                    "football case for the pieces that decide it."), 2)
 
 
 class ContextBlockTest(unittest.TestCase):
